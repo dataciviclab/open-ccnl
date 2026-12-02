@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-ccnl",
   "source_repo": "dataciviclab/open-ccnl",
-  "updated_at": "2026-11-25",
+  "updated_at": "2026-12-02",
   "gcs": {
     "clean": "year",
     "prefix": "open-ccnl/"
@@ -25,6 +25,284 @@
         "start": 2026,
         "end": 2026
       },
+      "columns": [
+        {
+          "name": "codice_ccnl",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "ultimo_anno_con_dati",
+          "type": "INTEGER",
+          "role": "metric"
+        },
+        {
+          "name": "anno_riferimento",
+          "type": "INTEGER",
+          "role": "dimension",
+          "semantic_type": "year"
+        },
+        {
+          "name": "n_dipendenti_riferimento",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "titolo",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "sottosezione",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "status_registro",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "tipo_ccnl_registro",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "sottosezione_registro",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "is_dirigenti",
+          "type": "BOOLEAN",
+          "role": "dimension"
+        },
+        {
+          "name": "n_flag_dichiarati",
+          "type": "INTEGER",
+          "role": "metric"
+        },
+        {
+          "name": "n_flag_maggiori",
+          "type": "INTEGER",
+          "role": "metric"
+        },
+        {
+          "name": "ha_firmatari_maggiori",
+          "type": "BOOLEAN",
+          "role": "dimension"
+        },
+        {
+          "name": "tutti_flag_non_dichiarati",
+          "type": "BOOLEAN",
+          "role": "dimension"
+        },
+        {
+          "name": "fascia_firmatari",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "firmatari_datoriali",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "firmatari_sindacali",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "is_conto_annuale_ppaa",
+          "type": "BOOLEAN",
+          "role": "dimension"
+        },
+        {
+          "name": "n_dipendenti",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "n_datori",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "n_dipendenti_f",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "n_dipendenti_m",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "genere_disponibile",
+          "type": "BOOLEAN",
+          "role": "dimension"
+        },
+        {
+          "name": "quota_dipendenti_f_ultimo_dato",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "quota_dipendenti_f",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "quota_dipendenti",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "totale_dipendenti_anno",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "rank_nazionale_ultimo_dato",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "rank_nazionale",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "anno_precedente",
+          "type": "INTEGER",
+          "role": "metric"
+        },
+        {
+          "name": "n_dipendenti_precedente",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "delta_dipendenti",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "delta_dipendenti_pct",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "n_stesure",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "n_testi_definitivi",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "n_rinnovi",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "n_accordi_economici",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "primo_deposito",
+          "type": "DATE",
+          "role": "dimension"
+        },
+        {
+          "name": "ultimo_deposito",
+          "type": "DATE",
+          "role": "dimension"
+        },
+        {
+          "name": "vita_anni_depositi",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "presente_in_corrente",
+          "type": "BOOLEAN",
+          "role": "dimension"
+        },
+        {
+          "name": "settori_descrizione",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "settori_ateco",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "n_settori_ateco",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "n_codici_confluiti",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "codici_confluiti",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "span_storico_anni",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "n_argomenti_aa",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "aa_minimi",
+          "type": "INTEGER",
+          "role": "metric"
+        },
+        {
+          "name": "aa_tfr",
+          "type": "INTEGER",
+          "role": "metric"
+        },
+        {
+          "name": "aa_scatti",
+          "type": "INTEGER",
+          "role": "metric"
+        },
+        {
+          "name": "aa_ferie",
+          "type": "INTEGER",
+          "role": "metric"
+        },
+        {
+          "name": "aa_bilaterali",
+          "type": "INTEGER",
+          "role": "metric"
+        },
+        {
+          "name": "fascia_peso",
+          "type": "VARCHAR",
+          "role": "dimension"
+        }
+      ],
       "mart_refs": [
         "ccnl_analisi__mart_ccnl_intelligence",
         "ccnl_analisi__mart_ccnl_settori",
@@ -32,7 +310,7 @@
         "ccnl_analisi__mart_ccnl_firmatari"
       ],
       "last_run": {
-        "at": "2026-11-25T12:02:33.072436+00:00",
+        "at": "2026-12-02T01:29:06.062797+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -143,7 +421,7 @@
         "ccnl_applicazione__mart_ccnl_classifica"
       ],
       "last_run": {
-        "at": "2026-11-25T11:52:40.023473+00:00",
+        "at": "2026-12-02T01:17:58.117890+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -246,7 +524,7 @@
         "ccnl_argomenti__mart_codici_pivot"
       ],
       "last_run": {
-        "at": "2026-11-25T11:52:43.242143+00:00",
+        "at": "2026-12-02T01:18:00.997809+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -329,7 +607,7 @@
         "ccnl_confluenze__mart_ccnl_vigenti_confluenze"
       ],
       "last_run": {
-        "at": "2026-11-25T12:02:06.610766+00:00",
+        "at": "2026-12-02T01:28:39.303126+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -352,7 +630,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 7798
+        "2026": 7806
       },
       "columns": [
         {
@@ -488,7 +766,7 @@
         "ccnl_metadata__mart_ccnl_rinnovi"
       ],
       "last_run": {
-        "at": "2026-11-25T12:02:09.196112+00:00",
+        "at": "2026-12-02T01:28:41.813367+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -620,7 +898,7 @@
         "ccnl_registro__mart_firmatari_stats"
       ],
       "last_run": {
-        "at": "2026-11-25T12:02:23.552222+00:00",
+        "at": "2026-12-02T01:28:57.510640+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -644,7 +922,7 @@
         "end": 2025
       },
       "partitions": {
-        "2026": 166507
+        "2026": 166902
       },
       "columns": [
         {
@@ -693,7 +971,7 @@
         "ccnl_territorio__mart_provincia_sintesi"
       ],
       "last_run": {
-        "at": "2026-11-25T12:02:25.233917+00:00",
+        "at": "2026-12-02T01:28:59.245132+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
