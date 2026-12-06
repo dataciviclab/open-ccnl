@@ -33,6 +33,7 @@ jobs:
       detect-paths: "datasets compose"
       run-batch-command: "toolkit run --batch batch.txt"
       datasets: ${{ inputs.datasets }}
+      extra-env: "TOOLKIT_ALLOW_SCRIPT_SOURCE=1"
     permissions:
       contents: write
       pull-requests: write
