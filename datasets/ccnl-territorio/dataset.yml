@@ -16,10 +16,10 @@ raw:
   output_policy: overwrite
   sources:
     - name: "cnel_excel_provinciali"
-      type: "script"
+      type: "http_file"
       args:
-        command: "python3 extract.py raw.csv"
-        output: "raw.csv"
+        url: "https://www.cnel.it/media/docs/default-source/archivio-contratti---cartelle-excel/dati-sull%27applicazione-dei-ccnl-dal-2018.xlsx"
+        filename: "raw_territorio.xlsx"
       client:
         timeout: 180
       primary: true
@@ -30,7 +30,12 @@ clean:
     source: auto
     mode: latest
     header: true
-    encoding: "utf-8"
+    # "NA" è la sigla di Napoli: senza questo, pandas la tratta come null
+    keep_default_na: false
+    sheet_name:
+      - "2-dati INPS 2023 provinc genere"
+      - "3-dati INPS 2024 provinc genere"
+      - "4 - dati INPS 2025 prov  genere"
   required_columns:
     - codice_ccnl
     - anno

@@ -65,3 +65,34 @@ def test_extract_scripts_exist_and_declare_output() -> None:
             script = config_path.parent / "extract.py"
             assert script.exists(), f"manca {script}"
             assert source["args"]["output"].endswith(".csv")
+
+
+MIGRATI_EXCEL = {
+    "ccnl-registro": "1 - tutti i codici",
+    "ccnl-applicazione": "1 - dati quantitativi",
+    "ccnl-territorio": [
+        "2-dati INPS 2023 provinc genere",
+        "3-dati INPS 2024 provinc genere",
+        "4 - dati INPS 2025 prov  genere",
+    ],
+}
+
+
+@pytest.mark.contract
+def test_excel_nativi_senza_script() -> None:
+    """I dataset migrati leggono il workbook reale, non un CSV preconfezionato."""
+    for name, sheets in MIGRATI_EXCEL.items():
+        config_path = REPO / "datasets" / name / "dataset.yml"
+        cfg = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+
+        sources = cfg["raw"]["sources"]
+        assert len(sources) == 1
+        assert sources[0]["type"] == "http_file"
+        assert sources[0]["args"]["filename"].endswith(".xlsx")
+        assert cfg["clean"]["read"]["sheet_name"] == sheets
+        assert not (config_path.parent / "extract.py").exists(), name
+
+    territorio = yaml.safe_load(
+        (REPO / "datasets" / "ccnl-territorio" / "dataset.yml").read_text(encoding="utf-8")
+    )
+    assert territorio["clean"]["read"]["keep_default_na"] is False

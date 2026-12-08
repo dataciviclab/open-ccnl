@@ -1,17 +1,25 @@
 -- CNEL territorio — CLEAN
--- Legge solo da raw_input. Grana: codice × anno × provincia × sesso.
+-- RAW = workbook originale; 3 fogli provinciali letti insieme da sheet_name
+-- (lista). Ogni foglio ha la metrica dell'anno nel nome colonna, e il codice
+-- CCNL cambia header tra 2023 (CODICE_CCNL) e 2024-25 (CODICE_CONTRATTO):
+-- qui si ricompone. Grana: codice × anno × provincia × sesso.
 
 SELECT
-    cast_int(anno) AS anno,
-    upper(normalize_string(codice_ccnl)) AS codice_ccnl,
-    normalize_string(regione) AS regione,
-    upper(normalize_string(sigla_provincia)) AS sigla_provincia,
-    normalize_string(provincia) AS provincia,
-    upper(normalize_string(sesso)) AS sesso,
-    cast_bigint(n_dipendenti) AS n_dipendenti
+    cast_int(regexp_extract("__sheet_name", '(\d{4})', 1)) AS anno,
+    upper(normalize_string(coalesce("CODICE_CCNL", "CODICE_CONTRATTO"))) AS codice_ccnl,
+    normalize_string("REGIONE") AS regione,
+    upper(normalize_string("SIGLA_PROVINCIA")) AS sigla_provincia,
+    normalize_string("PROVINCIA") AS provincia,
+    upper(normalize_string("SESSO")) AS sesso,
+    -- Le celle vuote valgono 0, come nello script rimosso (`dip or 0`):
+    -- oggi 62 righe. Non e' un NULL: cambiarlo sarebbe un cambio di dato.
+    coalesce(
+        cast_bigint("dipendenti 2023"),
+        cast_bigint("dipendenti 2024"),
+        cast_bigint("dipendenti 2025"),
+        0
+    ) AS n_dipendenti
 FROM raw_input
-WHERE codice_ccnl IS NOT NULL
-  AND codice_ccnl <> ''
-  AND cast_int(anno) IS NOT NULL
-  AND nullif(upper(trim(sigla_provincia)), '') IS NOT NULL
-  AND upper(trim(sesso)) IN ('F', 'M');
+WHERE upper(normalize_string(coalesce("CODICE_CCNL", "CODICE_CONTRATTO"))) <> ''
+  AND nullif(upper(normalize_string("SIGLA_PROVINCIA")), '') IS NOT NULL
+  AND upper(normalize_string("SESSO")) IN ('F', 'M')
