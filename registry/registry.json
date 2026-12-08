@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-ccnl",
   "source_repo": "dataciviclab/open-ccnl",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-08",
   "gcs": {
     "clean": "year",
     "prefix": "open-ccnl/"
@@ -421,7 +421,7 @@
         "ccnl_applicazione__mart_ccnl_classifica"
       ],
       "last_run": {
-        "at": "2026-12-02T01:17:58.117890+00:00",
+        "at": "2026-12-08T13:34:36.845627+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -789,7 +789,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 1659
+        "2026": 1667
       },
       "columns": [
         {
@@ -898,7 +898,7 @@
         "ccnl_registro__mart_firmatari_stats"
       ],
       "last_run": {
-        "at": "2026-12-02T01:28:57.510640+00:00",
+        "at": "2026-12-08T13:34:39.069316+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -971,7 +971,7 @@
         "ccnl_territorio__mart_provincia_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-02T01:28:59.245132+00:00",
+        "at": "2026-12-08T13:34:40.335096+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
