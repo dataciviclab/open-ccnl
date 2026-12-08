@@ -1,39 +1,84 @@
 -- CNEL registro CCNL/AEC — CLEAN
 -- Fonte: documento-riepilogativo-testi-depositati.xlsx, foglio "1 - tutti i codici".
--- Una riga per codice. Legge solo da raw_input.
+-- RAW = workbook originale; qui si mappano gli header CNEL e si normalizzano
+-- spazi (le celle contengono doppi spazi e un newline) e flag "Sì"/"No".
 
 SELECT
-    upper(normalize_string(codice_ccnl)) AS codice_ccnl,
-    normalize_string(sottosezione) AS sottosezione,
-    lower(normalize_string(status)) AS status,
-    lower(normalize_string(tipo_ccnl)) AS tipo_ccnl,
-    normalize_string(titolo) AS titolo,
-    normalize_string(firmatari_datoriali) AS firmatari_datoriali,
-    normalize_string(firmatari_sindacali) AS firmatari_sindacali,
-    normalize_string(firmatari_sindacali_tavolo_separato) AS firmatari_sindacali_tavolo_separato,
-    normalize_string(firmatari_sindacali_adesione) AS firmatari_sindacali_adesione,
-    CASE WHEN nullif(trim(CAST(is_dirigenti AS VARCHAR)), '') IS NULL THEN NULL
-         ELSE (lower(trim(CAST(is_dirigenti AS VARCHAR))) = 'true') END AS is_dirigenti,
-    CASE WHEN nullif(trim(CAST(confindustria AS VARCHAR)), '') IS NULL THEN NULL
-         ELSE (lower(trim(CAST(confindustria AS VARCHAR))) = 'true') END AS confindustria,
-    CASE WHEN nullif(trim(CAST(confapi AS VARCHAR)), '') IS NULL THEN NULL
-         ELSE (lower(trim(CAST(confapi AS VARCHAR))) = 'true') END AS confapi,
-    CASE WHEN nullif(trim(CAST(confcommercio AS VARCHAR)), '') IS NULL THEN NULL
-         ELSE (lower(trim(CAST(confcommercio AS VARCHAR))) = 'true') END AS confcommercio,
-    CASE WHEN nullif(trim(CAST(confesercenti AS VARCHAR)), '') IS NULL THEN NULL
-         ELSE (lower(trim(CAST(confesercenti AS VARCHAR))) = 'true') END AS confesercenti,
-    CASE WHEN nullif(trim(CAST(confartigianato_cna_casa AS VARCHAR)), '') IS NULL THEN NULL
-         ELSE (lower(trim(CAST(confartigianato_cna_casa AS VARCHAR))) = 'true') END AS confartigianato_cna_casa,
-    CASE WHEN nullif(trim(CAST(legacoop_confcooperative_agci AS VARCHAR)), '') IS NULL THEN NULL
-         ELSE (lower(trim(CAST(legacoop_confcooperative_agci AS VARCHAR))) = 'true') END AS legacoop_confcooperative_agci,
-    CASE WHEN nullif(trim(CAST(cgil_cisl_uil AS VARCHAR)), '') IS NULL THEN NULL
-         ELSE (lower(trim(CAST(cgil_cisl_uil AS VARCHAR))) = 'true') END AS cgil_cisl_uil,
-    CASE WHEN nullif(trim(CAST(confsal AS VARCHAR)), '') IS NULL THEN NULL
-         ELSE (lower(trim(CAST(confsal AS VARCHAR))) = 'true') END AS confsal,
-    CASE WHEN nullif(trim(CAST(cisal AS VARCHAR)), '') IS NULL THEN NULL
-         ELSE (lower(trim(CAST(cisal AS VARCHAR))) = 'true') END AS cisal,
-    CASE WHEN nullif(trim(CAST(ugl AS VARCHAR)), '') IS NULL THEN NULL
-         ELSE (lower(trim(CAST(ugl AS VARCHAR))) = 'true') END AS ugl
+    upper(normalize_string("CCNL id")) AS codice_ccnl,
+    nullif(regexp_replace(normalize_string("Settore privato - sottosezione"), '\s+', ' ', 'g'), '') AS sottosezione,
+    lower(nullif(regexp_replace(normalize_string("status"), '\s+', ' ', 'g'), '')) AS status,
+    lower(nullif(regexp_replace(normalize_string("tipo CCNL"), '\s+', ' ', 'g'), '')) AS tipo_ccnl,
+    nullif(regexp_replace(normalize_string("CCNL titolo"), '\s+', ' ', 'g'), '') AS titolo,
+    nullif(regexp_replace(normalize_string("firmatari datoriali"), '\s+', ' ', 'g'), '') AS firmatari_datoriali,
+    nullif(regexp_replace(normalize_string("firmatari sindacali"), '\s+', ' ', 'g'), '') AS firmatari_sindacali,
+    nullif(regexp_replace(normalize_string("firmatari sindacali su tavolo separato con i soli datoriali"), '\s+', ' ', 'g'), '') AS firmatari_sindacali_tavolo_separato,
+    nullif(regexp_replace(normalize_string("firmatari sindacali per adesione con i soli datoriali"), '\s+', ' ', 'g'), '') AS firmatari_sindacali_adesione,
+    CASE lower(normalize_string("dirigenti"))
+        WHEN 'sì' THEN true WHEN 'si' THEN true WHEN 's' THEN true
+        WHEN 'true' THEN true WHEN '1' THEN true WHEN 'yes' THEN true
+        WHEN 'no' THEN false WHEN 'false' THEN false WHEN '0' THEN false
+        ELSE NULL
+    END AS is_dirigenti,
+    CASE lower(normalize_string("confindustria"))
+        WHEN 'sì' THEN true WHEN 'si' THEN true WHEN 's' THEN true
+        WHEN 'true' THEN true WHEN '1' THEN true WHEN 'yes' THEN true
+        WHEN 'no' THEN false WHEN 'false' THEN false WHEN '0' THEN false
+        ELSE NULL
+    END AS confindustria,
+    CASE lower(normalize_string("Confapi"))
+        WHEN 'sì' THEN true WHEN 'si' THEN true WHEN 's' THEN true
+        WHEN 'true' THEN true WHEN '1' THEN true WHEN 'yes' THEN true
+        WHEN 'no' THEN false WHEN 'false' THEN false WHEN '0' THEN false
+        ELSE NULL
+    END AS confapi,
+    CASE lower(normalize_string("confcommercio"))
+        WHEN 'sì' THEN true WHEN 'si' THEN true WHEN 's' THEN true
+        WHEN 'true' THEN true WHEN '1' THEN true WHEN 'yes' THEN true
+        WHEN 'no' THEN false WHEN 'false' THEN false WHEN '0' THEN false
+        ELSE NULL
+    END AS confcommercio,
+    CASE lower(normalize_string("Confesercenti"))
+        WHEN 'sì' THEN true WHEN 'si' THEN true WHEN 's' THEN true
+        WHEN 'true' THEN true WHEN '1' THEN true WHEN 'yes' THEN true
+        WHEN 'no' THEN false WHEN 'false' THEN false WHEN '0' THEN false
+        ELSE NULL
+    END AS confesercenti,
+    CASE lower(normalize_string("confartigianato cna casa"))
+        WHEN 'sì' THEN true WHEN 'si' THEN true WHEN 's' THEN true
+        WHEN 'true' THEN true WHEN '1' THEN true WHEN 'yes' THEN true
+        WHEN 'no' THEN false WHEN 'false' THEN false WHEN '0' THEN false
+        ELSE NULL
+    END AS confartigianato_cna_casa,
+    CASE lower(normalize_string("legacoop confcooperative agci"))
+        WHEN 'sì' THEN true WHEN 'si' THEN true WHEN 's' THEN true
+        WHEN 'true' THEN true WHEN '1' THEN true WHEN 'yes' THEN true
+        WHEN 'no' THEN false WHEN 'false' THEN false WHEN '0' THEN false
+        ELSE NULL
+    END AS legacoop_confcooperative_agci,
+    CASE lower(normalize_string("CGIL CISL UIL"))
+        WHEN 'sì' THEN true WHEN 'si' THEN true WHEN 's' THEN true
+        WHEN 'true' THEN true WHEN '1' THEN true WHEN 'yes' THEN true
+        WHEN 'no' THEN false WHEN 'false' THEN false WHEN '0' THEN false
+        ELSE NULL
+    END AS cgil_cisl_uil,
+    CASE lower(normalize_string("Confsal"))
+        WHEN 'sì' THEN true WHEN 'si' THEN true WHEN 's' THEN true
+        WHEN 'true' THEN true WHEN '1' THEN true WHEN 'yes' THEN true
+        WHEN 'no' THEN false WHEN 'false' THEN false WHEN '0' THEN false
+        ELSE NULL
+    END AS confsal,
+    CASE lower(normalize_string("Cisal"))
+        WHEN 'sì' THEN true WHEN 'si' THEN true WHEN 's' THEN true
+        WHEN 'true' THEN true WHEN '1' THEN true WHEN 'yes' THEN true
+        WHEN 'no' THEN false WHEN 'false' THEN false WHEN '0' THEN false
+        ELSE NULL
+    END AS cisal,
+    CASE lower(normalize_string("UGL"))
+        WHEN 'sì' THEN true WHEN 'si' THEN true WHEN 's' THEN true
+        WHEN 'true' THEN true WHEN '1' THEN true WHEN 'yes' THEN true
+        WHEN 'no' THEN false WHEN 'false' THEN false WHEN '0' THEN false
+        ELSE NULL
+    END AS ugl
 FROM raw_input
-WHERE codice_ccnl IS NOT NULL
-  AND codice_ccnl <> ''
+WHERE upper(normalize_string("CCNL id")) IS NOT NULL
+  AND upper(normalize_string("CCNL id")) <> ''
