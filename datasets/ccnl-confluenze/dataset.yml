@@ -14,6 +14,8 @@ raw:
   sources:
     - name: "cnel_excel_confluenze"
       type: "script"
+      purpose: multi_url
+      reason: "2 Excel CNEL (riepilogativo e principali storici): download e parsing confluenze CCNL"
       args:
         command: "python3 extract.py raw.csv"
         output: "raw.csv"
