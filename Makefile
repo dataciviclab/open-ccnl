@@ -49,10 +49,10 @@ clean-runs:
 
 .PHONY: registry registry-write
 registry:
-	$(TOOLKIT) registry build
+	$(TOOLKIT) registry build --prefix open-ccnl
 
 registry-write:
-	$(TOOLKIT) registry build --write
+	$(TOOLKIT) registry build --prefix open-ccnl --write
 
 .PHONY: test
 test:

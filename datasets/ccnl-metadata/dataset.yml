@@ -17,6 +17,8 @@ raw:
   sources:
     - name: "cnel_open_data"
       type: "script"
+      purpose: api_harvest
+      reason: "API open data CNEL: archivi corrente e storico JSON con flatten di liste e date"
       args:
         command: "python3 extract.py raw.csv"
         output: "raw.csv"

@@ -17,6 +17,8 @@ raw:
   sources:
     - name: "cnel_aa_sweep"
       type: "script"
+      purpose: api_harvest
+      reason: "API ricerca CNEL: sweep 88 sotto-argomenti con paginazione POST e flatten accordi"
       args:
         command: "python3 extract.py raw.csv"
         output: "raw.csv"
