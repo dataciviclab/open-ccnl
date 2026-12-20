@@ -39,8 +39,9 @@ clean:
     not_null:
       - codice_confluito
       - codice_vigente
-    # PK non dichiarata: lo stesso codice confluito può comparire più volte
-    # (storia multi-tratta / sezioni ATECO). Deroga documentata in notes.md.
+    # La chiave naturale include storia e sezione ATECO: (fonte, codice_confluito)
+    # da solo non è univoco (più righe per storia multi-tratta / sezione).
+    primary_key: [fonte, codice_confluito, codice_vigente, confluenze_intermedie, sezione_ateco, inizio_storia, fine_storia]
 
 mart:
   tables:
