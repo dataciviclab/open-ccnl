@@ -16,9 +16,6 @@ from lab_connectors.duckdb.queries import (
 from lab_connectors.duckdb.queries import (
     load_mart_table as _load_mart_table,
 )
-from lab_connectors.duckdb.queries import (
-    query_clean as _query_clean,
-)
 
 ROOT = Path(__file__).parent.parent
 PREFIX = "open-ccnl/"
@@ -38,12 +35,6 @@ TERRITORIO_ANNO = 2025
 def load_mart(slug: str, table: str, year: int = YEAR):
     """Carica un singolo mart table (cached 1h)."""
     return _load_mart_table(slug, table, year, prefix=PREFIX, local_root=LOCAL_ROOT)
-
-
-@st.cache_data(ttl=3600, show_spinner=False)
-def query_clean(slug: str, sql: str, year: int = YEAR):
-    """Esegue SQL sul clean layer di uno slug (cached 1h)."""
-    return _query_clean(slug, sql, [year], prefix=PREFIX, local_root=LOCAL_ROOT)
 
 
 # ── Views di comodo sulle pagine ────────────────────────────────────
@@ -111,7 +102,6 @@ __all__ = [
     "mercati",
     "regioni",
     "province",
-    "query_clean",
     "load_mart",
     "SLUG_METADATA",
     "SLUG_APPLICAZIONE",
