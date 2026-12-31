@@ -6,7 +6,7 @@ dataset:
   source_id: "cnel_archivio"
   tags: [welfare-lavoro, ccnl, cnel, registro, firmatari]
   category: welfare-lavoro
-  description: "Registro CNEL: status, tipo, sottosezione e firmatari normalizzati per 1.659 CCNL/AEC."
+  description: "Registro CNEL: status, tipo, sottosezione e firmatari normalizzati per 1.667 CCNL/AEC."
   years: [2026]
   time_coverage:
     start_year: 2026

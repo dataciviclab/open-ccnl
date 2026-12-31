@@ -11,8 +11,9 @@ SELECT
     upper(normalize_string("SIGLA_PROVINCIA")) AS sigla_provincia,
     normalize_string("PROVINCIA") AS provincia,
     upper(normalize_string("SESSO")) AS sesso,
-    -- Le celle vuote valgono 0, come nello script rimosso (`dip or 0`):
-    -- oggi 62 righe. Non e' un NULL: cambiarlo sarebbe un cambio di dato.
+    -- Le celle vuote valgono 0, come nello script rimosso (`dip or 0`).
+    -- Snapshot 2026-12-08: nessuna cella vuota (0 righe); il coalesce resta
+    -- come guardia. Non e' un NULL: cambiarlo sarebbe un cambio di dato.
     coalesce(
         cast_bigint("dipendenti 2023"),
         cast_bigint("dipendenti 2024"),

@@ -1,5 +1,5 @@
--- Matrice presenza: 1 riga = codice CCNL, colonne = 88 sotto-argomenti (0/1)
--- + n_argomenti = quanti sotto-argomenti distinti copre il codice
+-- Matrice presenza: 1 riga = codice CCNL, colonne = sotto-argomenti osservati
+-- (81 su 88 ufficiali) (0/1) + n_argomenti = quanti sotto-argomenti distinti copre il codice
 WITH pivoted AS (
     PIVOT clean_input
     ON codice_argomento

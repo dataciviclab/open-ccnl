@@ -65,6 +65,7 @@ mart:
       sql: "sql/mart_provincia_sintesi.sql"
   required_tables:
     - "mart_ccnl_provincia"
+    - "mart_ccnl_regione"
     - "mart_provincia_sintesi"
   validate:
     table_rules:

@@ -60,28 +60,37 @@ Pagina: https://www.cnel.it/archivio-contratti/contratti-open-data
 - Confluenze: header di `principali-ccnl-storici.xlsx` cambiato
   (`CCNL confluito - cod` → `CCNL id confluito`); l’extract gestisce entrambi.
 
-### Foglio “1 - tutti i codici” → `ccnl_registro`
+### Foglio “1 - tutti i codici” → `ccnl_registro` (snapshot 2026-12-08)
 
-Lo stesso Excel delle confluenze ha un foglio piatto con **1.659 codici**
-(aggiornamento 2026-10-31), prima non usato:
+Lo stesso Excel delle confluenze ha un foglio piatto con **1.667 codici**
+(workbook modificato il 2026-12-02), prima non usato:
 
-- **status reale**: 1.177 vigente, 296 confluito, 186 cessato. L’API open data
+- **status reale**: 1.181 vigente, 296 confluito, 190 cessato. L’API open data
   ha `stato = "acquisito"` su tutto.
-- **tipo**: 1.598 dipendenti, 42 accordi economici collettivi, 19 parasubordinati.
-- **sottosezione**: 1.040 altri CCNL, 375 vigenti/ultrattivi, 74 pubblico,
-  63 nuovo deposito, 40 aziendali nazionali, 38 AEC, 19 parasubordinati,
+- **tipo**: 1.605 dipendenti, 44 accordi economici collettivi, 18 parasubordinati.
+- **sottosezione**: 1.054 altri CCNL, 362 vigenti/ultrattivi, 74 pubblico,
+  69 nuovo deposito, 40 aziendali nazionali, 40 AEC, 18 parasubordinati,
   10 dirigenti privato.
 - **firmatari normalizzati**: Confindustria 141, Confapi 23, Confcommercio 57,
   Confesercenti 8, Confartigianato/CNA/Casa 38, Legacoop/Confcooperative/AGCI
   30, CGIL/CISL/UIL 458, Confsal 187, Cisal 59, UGL 178.
 - **flag storici**: “almeno una stesura firmata”, non il testo corrente. H011,
   C011 e H05Y hanno UGL = Sì, ma la stringa dell’ultimo deposito non elenca UGL.
-- **cella vuota → NULL**: 22 codici hanno almeno un flag non dichiarato, tutti
-  `CCNL di nuovo deposito`; 19 hanno tutte le celle vuote e finiscono in
-  `C_non_dichiarato` (non in “solo minori”).
-- **AEC/parasubordinati**: 61 codici, 58 con 0 dipendenti in Uniemens (agenti e
-  collaboratori non sono dipendenti); i 3 con teste sono AEC (S241/S251/S261)
-  con 84.943 dipendenti nel 2024 (83.217 nel 2025).
+- **cella vuota → NULL**: 22 codici hanno almeno un flag non dichiarato (20
+  `CCNL di nuovo deposito` + 2 AEC); 19 hanno tutte le celle vuote (17 + 2 AEC)
+  e finiscono in `C_non_dichiarato` (non in “solo minori”).
+- **AEC/parasubordinati**: 62 codici, 59 con 0 dipendenti in Uniemens (41 AEC +
+  18 parasubordinati; agenti e collaboratori non sono dipendenti); i 3 con teste
+  sono AEC (S241/S251/S261) con 84.943 dipendenti nel 2024 (83.217 nel 2025).
+
+### Excel applicazione e territorio (snapshot 2026-12-08)
+
+- **Applicazione**: workbook modificato 2026-12-01; metriche 2018–2025
+  confermate (1.648 codici/anno; 2024: 18.142.426 dipendenti; 2025: 15.664.048
+  senza PA; H501 523.618 nel 2025).
+- **Territorio**: 2023 54.614, 2024 55.623, 2025 56.665 righe (166.902 totali);
+  H501 presente dal 2025 (518.234 dipendenti, 109 province); 2025 con 113 sigle
+  (BT, FM, FO, MB, SU oltre alle 108 del 2023–24).
 
 Dataset: `ccnl_registro`; compose: `mart_ccnl_firmatari` (peso 2024 per
 confederazione, quote non partizionate).
