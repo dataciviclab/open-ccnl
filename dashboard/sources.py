@@ -29,6 +29,7 @@ SLUG_ARGOMENTI = "ccnl_argomenti"
 SLUG_ANALISI = "ccnl_analisi"
 
 TERRITORIO_ANNO = 2025
+_CODICI_NON_CCNL = ("CPUB", "CDIV")
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -74,14 +75,28 @@ def mercati():
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def regioni():
-    """Mart regione (run 2026, colonna anno = 2023–2025). Filtro anno in pagina."""
-    return load_mart(SLUG_TERRITORIO, "mart_ccnl_regione")
+    """Mart regione (run 2026, colonna anno = 2023–2025), senza CPUB/CDIV."""
+    df = load_mart(SLUG_TERRITORIO, "mart_ccnl_regione")
+    return df[~df["codice_ccnl"].isin(_CODICI_NON_CCNL)].reset_index(drop=True)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def province():
-    """Mart provincia sintesi (run 2026, colonna anno = 2023–2025)."""
-    return load_mart(SLUG_TERRITORIO, "mart_provincia_sintesi")
+    """Sintesi provincia da mart_ccnl_provincia, esclusi CPUB/CDIV."""
+    df = load_mart(SLUG_TERRITORIO, "mart_ccnl_provincia")
+    df = df[~df["codice_ccnl"].isin(_CODICI_NON_CCNL)]
+    out = df.groupby(["anno", "sigla_provincia"], as_index=False).agg(
+        provincia=("provincia", "first"),
+        regione=("regione", "first"),
+        n_dipendenti=("n_dipendenti", "sum"),
+        n_dipendenti_f=("n_dipendenti_f", "sum"),
+        n_dipendenti_m=("n_dipendenti_m", "sum"),
+        n_codici_ccnl=("codice_ccnl", "nunique"),
+    )
+    out["quota_dipendenti_f"] = out["n_dipendenti_f"] / out[
+        "n_dipendenti"
+    ].where(out["n_dipendenti"] > 0)
+    return out.sort_values(["anno", "sigla_provincia"]).reset_index(drop=True)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)

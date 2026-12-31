@@ -114,6 +114,6 @@ else:
 
 st.caption(
     f"Fonte: dipendenti Uniemens per provincia × genere ({TERRITORIO_ANNO - 2}–{TERRITORIO_ANNO}). "
-    "Solo privato: la PA non è in questa fonte. CPUB/CDIV sono aggregati non-CCNL; "
+    "Solo privato: la PA non è in questa fonte. CPUB/CDIV esclusi (aggregati non-CCNL); "
     "ESTERO è incluso e 4 sigle sarde sono pre-2016."
 )
