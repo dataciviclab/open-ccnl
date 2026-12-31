@@ -6,9 +6,9 @@ Le note operative più lunghe restano in `_local/decisions.md` (non versionato).
 ## 2026-11-23 — Registro CNEL (foglio “1 - tutti i codici”)
 
 - **Decisione**: usare il foglio 1 di `documento-riepilogativo-testi-depositati.xlsx`
-  come dataset `ccnl_registro`: 1.659 codici con status reale, tipo
+  come dataset `ccnl_registro`: 1.667 codici con status reale, tipo
   (dipendenti/AEC/parasubordinati), sottosezione, dirigenti e firmatari
-  normalizzati.
+  normalizzati (snapshot 2026-12-08).
 - **Motivo**: l’API open data ha `stato = "acquisito"` su tutto e firmatari in
   testo libero; il foglio 1 dà status e flag per confederazione
   (Confindustria, Confapi, Confcommercio, Confesercenti, Confartigianato/CNA/Casa,
@@ -16,12 +16,13 @@ Le note operative più lunghe restano in `_local/decisions.md` (non versionato).
 - **Semantica dei flag**: “almeno una stesura firmata” (storico), non il testo
   corrente. La stringa `firmatari_*` è l’ultimo deposito; i due possono non
   coincidere (es. H011/C011/H05Y hanno UGL flag Sì ma il testo 2026 non elenca UGL).
-- **AEC/parasubordinati**: 42 AEC + 19 parasubordinati nel registro; 58 codici
-  hanno 0 dipendenti in Uniemens (agenti/collaboratori non sono dipendenti).
-  I 3 AEC con teste (S241/S251/S261) valgono 84.943 dipendenti nel 2024.
-- **Cella vuota → NULL**: 22 codici (tutti `CCNL di nuovo deposito`) hanno
-  almeno un flag non dichiarato; 19 tutti vuoti → `C_non_dichiarato`, non
-  “solo minori”.
+- **AEC/parasubordinati**: 44 AEC + 18 parasubordinati nel registro; 59 codici
+  hanno 0 dipendenti in Uniemens (41 AEC + 18 parasubordinati; agenti e
+  collaboratori non sono dipendenti). I 3 AEC con teste (S241/S251/S261) valgono
+  84.943 dipendenti nel 2024 (83.217 nel 2025).
+- **Cella vuota → NULL**: 22 codici (20 `CCNL di nuovo deposito` + 2 AEC) hanno
+  almeno un flag non dichiarato; 19 tutti vuoti (17 + 2 AEC) →
+  `C_non_dichiarato`, non “solo minori”.
 - **Join**: `codice_ccnl` con metadata/applicazione; compose
   `mart_ccnl_intelligence` e `mart_ccnl_firmatari` aggiungono “chi firma” al
   peso 2024. Le quote per confederazione non sono una partizione (più firme
@@ -42,9 +43,11 @@ Le note operative più lunghe restano in `_local/decisions.md` (non versionato).
   `ultimo_anno_con_dati` del singolo codice; per una classifica unica usare
   `mart_ccnl_classifica`.
 - **H501 lavoro domestico**: serie che parte nel 2025; il salto datori 2024→2025
-  è un cambio di perimetro, non crescita.
+  è un cambio di perimetro, non crescita. Dal 2025 è presente anche nel
+  territorio (518.234 dipendenti su 109 province).
 - **Territorio**: `CPUB` e `CDIV` sono aggregati non-CCNL; la geografia è
-  pre-2016 (CI, OG, OT, VS) e include ESTERO. Non sommare territorio e nazionale.
+  pre-2016 (CI, OG, OT, VS) e include ESTERO; il 2025 aggiunge BT, FM, FO, MB,
+  SU (113 sigle vs 108 nel 2023–24). Non sommare territorio e nazionale.
 - **PA 2025**: il Conto Annuale 2025 non è disponibile. Fino a pubblicazione,
   l'ultimo anno completo è il 2024.
 - **Confluenze**: il file `principali-ccnl-storici.xlsx` ha cambiato header

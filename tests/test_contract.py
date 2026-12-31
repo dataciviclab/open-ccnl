@@ -9,6 +9,7 @@ import yaml
 
 REPO = Path(__file__).resolve().parents[1]
 DATASETS = sorted(REPO.glob("datasets/*/dataset.yml"))
+COMPOSE = sorted(REPO.glob("compose/*/dataset.yml"))
 
 
 @pytest.mark.contract
@@ -51,6 +52,21 @@ def test_dataset_contract(config_path: Path) -> None:
         sql_path = config_path.parent / table["sql"]
         assert sql_path.exists(), f"manca {table['sql']}"
     assert mart["validate"]["table_rules"]
+
+
+@pytest.mark.contract
+@pytest.mark.parametrize(
+    "config_path",
+    DATASETS + COMPOSE,
+    ids=lambda p: f"{p.parent.parent.name}/{p.parent.name}",
+)
+def test_mart_required_tables_and_rules_cover_all_tables(config_path: Path) -> None:
+    """Ogni tabella mart dichiarata deve essere richiesta e avere regole di validazione."""
+    cfg = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    mart = cfg["mart"]
+    declared = {table["name"] for table in mart["tables"]}
+    assert set(mart["required_tables"]) == declared
+    assert set(mart["validate"]["table_rules"]) == declared
 
 
 @pytest.mark.contract

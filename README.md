@@ -16,6 +16,7 @@ grafo delle confluenze tra contratti.
 | `ccnl_metadata` | ~7.800 | storico + corrente | Accordi depositati: codici, date, firmatari, ATECO |
 | `ccnl_registro` | ~1.660 | 2026 | Registro CNEL: status, tipo, sottosezione, firmatari normalizzati |
 | `ccnl_applicazione` | ~13.200 | 2018–2025 | Datori e dipendenti per CCNL × anno (F/M dal 2023, solo privato) |
+| `ccnl_argomenti` | ~95.900 | 1952–2023 | Accordi CNEL classificati per sotto-argomento (AA, ferma al 2023-06) |
 | `ccnl_territorio` | ~166.000 | 2023–2025 | Dipendenti per provincia × genere × CCNL (solo Uniemens) |
 | `ccnl_confluenze` | ~610 | — | Mappa confluenze: quale codice storico è confluito dove |
 
@@ -47,16 +48,19 @@ totali per anno, radar rinnovi, firmatari e intelligence contrattuale composta).
   genere in questa fonte: le quote sono `NULL`, non 0%. Per la PA usare
   `dipendenti_pubblici` (Conto Annuale, 60,2% donne nel 2024).
 - **Territorio vs nazionale**: il territorio include aggregati non-CCNL
-  (`CPUB`, `CDIV`) e non ha il dettaglio PA né H501; il nazionale include la PA
-  ma non quei aggregati. I due totali non sono sommabili.
+  (`CPUB`, `CDIV`) e non ha il dettaglio PA; H501 è presente dal 2025 anche nel
+  territorio (518.234 dipendenti su 109 province). Il nazionale include la PA
+  ma non quegli aggregati. I due totali non sono sommabili.
 - **Registro firmatari**: i flag di `ccnl_registro` sono **storici** (almeno
   una stesura firmata), non i firmatari del testo corrente; la stringa
-  `firmatari_*` è l'ultimo deposito. 42 AEC + 19 parasubordinati sono nel
-  registro ma non hanno teste Uniemens; i 3 AEC con teste valgono 84.943
-  dipendenti nel 2024. Cella vuota → `NULL`: 19 `CCNL di nuovo deposito`
-  finiscono in `C_non_dichiarato`, non in “solo minori”.
+  `firmatari_*` è l'ultimo deposito. 44 AEC + 18 parasubordinati sono nel
+  registro; 59 non hanno teste Uniemens (41 AEC + 18 parasubordinati). I 3 AEC
+  con teste valgono 84.943 dipendenti nel 2024 (83.217 nel 2025). Cella vuota →
+  `NULL`: 22 codici hanno almeno un flag non dichiarato (20 `CCNL di nuovo
+  deposito` + 2 AEC); 19 tutti vuoti (17 + 2 AEC) finiscono in
+  `C_non_dichiarato`, non in “solo minori”.
 - **Province**: la fonte usa la geografia pre-2016 (CI, OG, OT, VS) e include
-  ESTERO.
+  ESTERO; il 2025 aggiunge BT, FM, FO, MB, SU (113 sigle vs 108 nel 2023–24).
 
 Dettaglio in [`docs/decisions.md`](docs/decisions.md).
 

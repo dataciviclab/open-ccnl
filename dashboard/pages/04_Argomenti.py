@@ -2,7 +2,7 @@
 
 import plotly.express as px
 import streamlit as st
-from sources import argomenti_stats, classifica, codici_pivot
+from sources import argomenti_stats, classifica, codici_pivot, intelligence
 
 st.title("📑 Copertura argomenti (Analisi Avanzata CNEL)")
 
@@ -64,6 +64,20 @@ LABELS = {
 }
 with_dip = classifica()
 with_dip = with_dip[with_dip["n_dipendenti"].fillna(0) > 0].nlargest(12, "n_dipendenti")
+intel = intelligence()[
+    [
+        "codice_ccnl",
+        "n_argomenti_aa",
+        "aa_minimi",
+        "aa_tfr",
+        "aa_scatti",
+        "aa_ferie",
+        "aa_bilaterali",
+    ]
+]
+with_dip = with_dip.merge(intel, on="codice_ccnl", how="left")
+for col in ["n_argomenti_aa", "aa_minimi", "aa_tfr", "aa_scatti", "aa_ferie", "aa_bilaterali"]:
+    with_dip[col] = with_dip[col].fillna(0).astype(int)
 p = pivot[pivot["codice_ccnl"].isin(with_dip["codice_ccnl"])][["codice_ccnl"] + KEY]
 m = (
     with_dip[["codice_ccnl", "titolo"]]

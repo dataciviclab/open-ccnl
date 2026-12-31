@@ -9,7 +9,7 @@ Stesso Excel di `ccnl-applicazione`, fogli:
 - `3-dati INPS 2024 provinc genere`
 - `4 - dati INPS 2025 prov genere`
 
-~55k righe/anno, 108 province, 21 regioni.  
+~55k righe/anno, 108 province nel 2023–2024 e 113 nel 2025, 21 regioni.
 Header colonna codice non stabile (`CODICE_CCNL` vs `CODICE_CONTRATTO`) → normalizzato in extract.
 
 ## Mart
@@ -34,7 +34,8 @@ Join naturale: `(codice_ccnl, anno)`.
 
 - Uniemens ≠ conto annuale PA: il territorio non ha il dettaglio PA.
 - `CPUB` e `CDIV` sono aggregati non-CCNL: non sommarli ai codici.
-- H501 domestico: **assente** dal territorio (nessuna copertura geografica).
+- H501 domestico: presente dal 2025 (518.234 dipendenti su 109 province);
+  assente nel 2023–2024.
 - 2025 è completo per il privato; la PA non è in questa fonte.
 - Geografia pre-2016: `CI`, `OG`, `OT`, `VS` soppresse; `EE` = ESTERO.
 - Griglia: righe sparse (non full cross product) — i 0 nel raw sono assenze reali/spurie

@@ -9,6 +9,8 @@ Join analitico dei dataset sibling in quattro mart pronti all’uso.
 | applicazione | `datasets/ccnl-applicazione` | `mart_ccnl_top`, `mart_ccnl_classifica` |
 | metadata | `datasets/ccnl-metadata` | `mart_ccnl_codici`, `mart_ccnl_ateco` |
 | confluenze | `datasets/ccnl-confluenze` | `mart_ccnl_vigenti_confluenze` |
+| territorio | `datasets/ccnl-territorio` | `mart_ccnl_provincia`, `mart_ccnl_regione` |
+| argomenti | `datasets/ccnl-argomenti` | `mart_codici_argomenti`, `mart_codici_pivot` |
 | registro | `datasets/ccnl-registro` | `mart_ccnl_registro` |
 
 ## Mart
@@ -42,11 +44,9 @@ le quote non sono una partizione e possono superare il 100%.
 ## Run
 
 ```bash
-make run   # include compose dopo i datasets (ordine alfabetico: compose prima!)
-# meglio:
-TOOLKIT_ALLOW_SCRIPT_SOURCE=1 toolkit run --config datasets/ccnl-applicazione/dataset.yml
-# ... gli altri due ...
-toolkit run --config compose/ccnl-analisi/dataset.yml
+make run   # esegue tutti i datasets, poi il compose (Makefile)
+# oppure solo il compose, riusando gli output già in out/:
+TOOLKIT_ALLOW_SCRIPT_SOURCE=1 toolkit run --config compose/ccnl-analisi/dataset.yml
 ```
 
 Il compose riusa gli output già presenti in `out/` (skip-if-exists dei support).
