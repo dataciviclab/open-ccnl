@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-ccnl",
   "source_repo": "dataciviclab/open-ccnl",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "gcs": {
     "clean": "year",
     "prefix": "open-ccnl/"
@@ -310,7 +310,7 @@
         "ccnl_analisi__mart_ccnl_firmatari"
       ],
       "last_run": {
-        "at": "2026-12-02T01:29:06.062797+00:00",
+        "at": "2027-01-01T14:43:13.655599+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -421,7 +421,7 @@
         "ccnl_applicazione__mart_ccnl_classifica"
       ],
       "last_run": {
-        "at": "2026-12-08T13:34:36.845627+00:00",
+        "at": "2027-01-01T14:33:00.207505+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -524,7 +524,7 @@
         "ccnl_argomenti__mart_codici_pivot"
       ],
       "last_run": {
-        "at": "2026-12-31T11:51:26.137747+00:00",
+        "at": "2027-01-01T14:33:02.137088+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -607,7 +607,7 @@
         "ccnl_confluenze__mart_ccnl_vigenti_confluenze"
       ],
       "last_run": {
-        "at": "2026-12-20T18:39:13.809522+00:00",
+        "at": "2027-01-01T14:42:44.006521+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -766,7 +766,7 @@
         "ccnl_metadata__mart_ccnl_rinnovi"
       ],
       "last_run": {
-        "at": "2026-12-20T18:39:14.869847+00:00",
+        "at": "2027-01-01T14:42:45.870548+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -898,7 +898,7 @@
         "ccnl_registro__mart_firmatari_stats"
       ],
       "last_run": {
-        "at": "2026-12-31T12:01:13.345805+00:00",
+        "at": "2027-01-01T14:43:00.548576+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -971,7 +971,7 @@
         "ccnl_territorio__mart_provincia_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-31T12:01:15.249570+00:00",
+        "at": "2027-01-01T14:43:02.204088+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
